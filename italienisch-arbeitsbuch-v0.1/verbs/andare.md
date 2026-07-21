@@ -3,8 +3,6 @@ id: verb.andare
 type: verb
 italian: "andare"
 german:
-  - "gehen"
-  - "fahren"
 frequency: 3
 level: A2
 status: active
