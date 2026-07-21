@@ -13,11 +13,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 EXEMPT_FILES = {
-    Path("00 Grundgesetz.md"),
-    Path("README.md"),
-    Path("meta/Dateispezifikation.md"),
-    Path("meta/Inhaltsverzeichnis.md"),
-    Path("meta/Manifest.md"),
+    Path("italienisch-arbeitsbuch-v0.1/00 Grundgesetz.md"),
+    Path("italienisch-arbeitsbuch-v0.1/README.md"),
+    Path("italienisch-arbeitsbuch-v0.1/meta/Dateispezifikation.md"),
+    Path("italienisch-arbeitsbuch-v0.1/meta/Inhaltsverzeichnis.md"),
+    Path("italienisch-arbeitsbuch-v0.1/meta/Manifest.md"),
 }
 REQUIRED_FIELDS = {
     "id",
