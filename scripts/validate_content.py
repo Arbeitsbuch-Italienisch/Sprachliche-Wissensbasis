@@ -12,12 +12,13 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+CONTENT_ROOT = ROOT / "italienisch-arbeitsbuch-v0.1"
 EXEMPT_FILES = {
-    Path("italienisch-arbeitsbuch-v0.1/00 Grundgesetz.md"),
-    Path("italienisch-arbeitsbuch-v0.1/README.md"),
-    Path("italienisch-arbeitsbuch-v0.1/meta/Dateispezifikation.md"),
-    Path("italienisch-arbeitsbuch-v0.1/meta/Inhaltsverzeichnis.md"),
-    Path("italienisch-arbeitsbuch-v0.1/meta/Manifest.md"),
+    Path("00 Grundgesetz.md"),
+    Path("README.md"),
+    Path("meta/Dateispezifikation.md"),
+    Path("meta/Inhaltsverzeichnis.md"),
+    Path("meta/Manifest.md"),
 }
 REQUIRED_FIELDS = {
     "id",
@@ -68,7 +69,6 @@ def read_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str | None]:
 
 def validate_file(path: Path) -> tuple[list[str], str | None]:
     errors: list[str] = []
-    relative_path = path.relative_to(ROOT)
     data, parse_error = read_frontmatter(path)
 
     if parse_error:
@@ -125,8 +125,8 @@ def main() -> int:
     ids: dict[str, list[Path]] = defaultdict(list)
     checked = 0
 
-    for path in sorted(ROOT.rglob("*.md")):
-        relative_path = path.relative_to(ROOT)
+    for path in sorted(CONTENT_ROOT.rglob("*.md")):
+        relative_path = path.relative_to(CONTENT_ROOT)
         if relative_path in EXEMPT_FILES:
             continue
 
