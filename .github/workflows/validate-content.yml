@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: actions/setup-python@v6
         with:
@@ -18,3 +18,10 @@ jobs:
       - run: pip install pyyaml
 
       - run: python scripts/validate_content.py
+
+      - run: python scripts/compile_workbook.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: italienisch-arbeitsbuch
+          path: compiled/Arbeitsbuch.md
