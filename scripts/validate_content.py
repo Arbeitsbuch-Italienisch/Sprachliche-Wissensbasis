@@ -38,8 +38,7 @@ ALLOWED_TYPES = {
     "theme",
     "status",
 }
-ID_PATTERN = re.compile(r"^[a-z][a-z0-9_-]*\.[a-z0-9][a-z0-9_-]*$")
-
+ID_PATTERN = re.compile(r"^[^\W\d_][\w-]*\.[^\W_][\w-]*$", re.UNICODE)
 
 def read_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str | None]:
     text = path.read_text(encoding="utf-8")
