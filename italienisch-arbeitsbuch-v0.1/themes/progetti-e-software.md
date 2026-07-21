@@ -15,6 +15,7 @@ entries:
   - verb.sviluppare
   - verb.completare
   - adjective.rimanente
+tags: []  
 ---
 # Projekte und Software
 
